@@ -1,0 +1,8 @@
+{
+  "scripts": {
+    "build:programs": "anchor build",
+    "copy:idl": "mkdir -p app/src/idl && cp target/idl/*.json app/src/idl/",
+    "devnet:deploy": "anchor deploy --provider.cluster devnet",
+    "frontend": "cd app && npm run dev"
+  }
+}

@@ -1,0 +1,176 @@
+{
+  "address": "4KAwZuzNQt5BnFNZQVv7tMht1h66GMNwhdqYBDk8GKnV",
+  "metadata": {
+    "name": "voting_system",
+    "version": "0.1.0",
+    "spec": "0.1.0",
+    "description": "Anchor voting system program"
+  },
+  "instructions": [
+    {
+      "name": "close_poll",
+      "docs": [
+        "Closes the poll so no more votes can be cast. Only the original creator can close it."
+      ],
+      "discriminator": [
+        139,
+        213,
+        162,
+        65,
+        172,
+        150,
+        123,
+        67
+      ],
+      "accounts": [
+        {
+          "name": "poll",
+          "writable": true
+        },
+        {
+          "name": "creator",
+          "signer": true,
+          "relations": [
+            "poll"
+          ]
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "create_poll",
+      "docs": [
+        "Creates a new keypair-based Poll account, stores the creator and question,",
+        "initializes vote counts to zero, and starts the poll as open."
+      ],
+      "discriminator": [
+        182,
+        171,
+        112,
+        238,
+        6,
+        219,
+        14,
+        110
+      ],
+      "accounts": [
+        {
+          "name": "poll",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "creator",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "question",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "vote",
+      "docs": [
+        "Casts a vote on an open poll. True increments yes_votes and false increments no_votes,",
+        "with checked arithmetic to prevent overflow."
+      ],
+      "discriminator": [
+        227,
+        110,
+        155,
+        23,
+        136,
+        126,
+        172,
+        25
+      ],
+      "accounts": [
+        {
+          "name": "poll",
+          "writable": true
+        }
+      ],
+      "args": [
+        {
+          "name": "choice",
+          "type": "bool"
+        }
+      ]
+    }
+  ],
+  "accounts": [
+    {
+      "name": "Poll",
+      "discriminator": [
+        110,
+        234,
+        167,
+        188,
+        231,
+        136,
+        153,
+        111
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "PollClosed",
+      "msg": "The poll is already closed."
+    },
+    {
+      "code": 6001,
+      "name": "Unauthorized",
+      "msg": "Only the poll creator can close this poll."
+    },
+    {
+      "code": 6002,
+      "name": "Overflow",
+      "msg": "Vote count overflowed."
+    },
+    {
+      "code": 6003,
+      "name": "QuestionTooLong",
+      "msg": "Question is too long."
+    }
+  ],
+  "types": [
+    {
+      "name": "Poll",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "creator",
+            "type": "pubkey"
+          },
+          {
+            "name": "question",
+            "type": "string"
+          },
+          {
+            "name": "yes_votes",
+            "type": "u64"
+          },
+          {
+            "name": "no_votes",
+            "type": "u64"
+          },
+          {
+            "name": "is_closed",
+            "type": "bool"
+          }
+        ]
+      }
+    }
+  ]
+}

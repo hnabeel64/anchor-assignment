@@ -1,0 +1,26 @@
+[toolchain]
+anchor_version = "0.32.1"
+
+[features]
+resolution = true
+skip-lint = false
+
+[programs.devnet]
+message_board = "11111111111111111111111111111111"
+piggy_bank = "11111111111111111111111111111111"
+voting_system = "11111111111111111111111111111111"
+
+[programs.localnet]
+message_board = "9xkzqcCR9GGbLVSrZbtywxcne2SMNQfpwEaGHL91627W"
+piggy_bank = "5iv3XMUfRcKEFcm8o9NuXf1J62r3m2Gvitmd62Dn2Ann"
+voting_system = "4KAwZuzNQt5BnFNZQVv7tMht1h66GMNwhdqYBDk8GKnV"
+
+[registry]
+url = "https://api.apr.dev"
+
+[provider]
+cluster = "localnet"
+wallet = "~/.config/solana/id.json"
+
+[scripts]
+copy-idl = "mkdir -p app/src/idl && cp target/idl/*.json app/src/idl/"

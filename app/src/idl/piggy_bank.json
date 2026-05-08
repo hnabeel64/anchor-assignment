@@ -1,0 +1,277 @@
+{
+  "address": "5iv3XMUfRcKEFcm8o9NuXf1J62r3m2Gvitmd62Dn2Ann",
+  "metadata": {
+    "name": "piggy_bank",
+    "version": "0.1.0",
+    "spec": "0.1.0",
+    "description": "Anchor PDA piggy bank program"
+  },
+  "instructions": [
+    {
+      "name": "create_bank",
+      "docs": [
+        "Creates a new PDA-based PiggyBank account for the owner and stores its nickname,",
+        "goal amount, total deposited counter, and withdrawal counter."
+      ],
+      "discriminator": [
+        109,
+        33,
+        246,
+        148,
+        209,
+        160,
+        169,
+        141
+      ],
+      "accounts": [
+        {
+          "name": "piggy_bank",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  105,
+                  103,
+                  103,
+                  121,
+                  95,
+                  98,
+                  97,
+                  110,
+                  107
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "owner"
+              }
+            ]
+          }
+        },
+        {
+          "name": "owner",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "nickname",
+          "type": "string"
+        },
+        {
+          "name": "goal_amount",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "deposit",
+      "docs": [
+        "Deposits lamports from the owner signer into the PiggyBank PDA using a System Program CPI,",
+        "then safely increments total_deposited."
+      ],
+      "discriminator": [
+        242,
+        35,
+        198,
+        137,
+        82,
+        225,
+        242,
+        182
+      ],
+      "accounts": [
+        {
+          "name": "piggy_bank",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  105,
+                  103,
+                  103,
+                  121,
+                  95,
+                  98,
+                  97,
+                  110,
+                  107
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "owner"
+              }
+            ]
+          }
+        },
+        {
+          "name": "owner",
+          "writable": true,
+          "signer": true,
+          "relations": [
+            "piggy_bank"
+          ]
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "amount",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "withdraw",
+      "docs": [
+        "Withdraws lamports from the PiggyBank PDA back to the owner. The account is program-owned,",
+        "so this example directly adjusts lamports while keeping the PDA rent-exempt."
+      ],
+      "discriminator": [
+        183,
+        18,
+        70,
+        156,
+        148,
+        109,
+        161,
+        34
+      ],
+      "accounts": [
+        {
+          "name": "piggy_bank",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  105,
+                  103,
+                  103,
+                  121,
+                  95,
+                  98,
+                  97,
+                  110,
+                  107
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "owner"
+              }
+            ]
+          }
+        },
+        {
+          "name": "owner",
+          "writable": true,
+          "signer": true,
+          "relations": [
+            "piggy_bank"
+          ]
+        }
+      ],
+      "args": [
+        {
+          "name": "amount",
+          "type": "u64"
+        }
+      ]
+    }
+  ],
+  "accounts": [
+    {
+      "name": "PiggyBank",
+      "discriminator": [
+        167,
+        112,
+        229,
+        150,
+        179,
+        144,
+        232,
+        243
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "NicknameTooLong",
+      "msg": "The nickname is too long."
+    },
+    {
+      "code": 6001,
+      "name": "ZeroAmount",
+      "msg": "Amount must be greater than zero."
+    },
+    {
+      "code": 6002,
+      "name": "AmountTooLarge",
+      "msg": "Amount cannot be greater than 10 SOL."
+    },
+    {
+      "code": 6003,
+      "name": "Unauthorized",
+      "msg": "Only the owner can perform this action."
+    },
+    {
+      "code": 6004,
+      "name": "InsufficientFunds",
+      "msg": "The piggy bank does not have enough withdrawable lamports."
+    },
+    {
+      "code": 6005,
+      "name": "Overflow",
+      "msg": "Arithmetic overflow occurred."
+    }
+  ],
+  "types": [
+    {
+      "name": "PiggyBank",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "owner",
+            "type": "pubkey"
+          },
+          {
+            "name": "nickname",
+            "type": "string"
+          },
+          {
+            "name": "goal_amount",
+            "type": "u64"
+          },
+          {
+            "name": "total_deposited",
+            "type": "u64"
+          },
+          {
+            "name": "withdrawal_count",
+            "type": "u32"
+          }
+        ]
+      }
+    }
+  ]
+}

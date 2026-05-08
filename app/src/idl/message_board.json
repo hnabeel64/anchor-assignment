@@ -1,0 +1,185 @@
+{
+  "address": "9xkzqcCR9GGbLVSrZbtywxcne2SMNQfpwEaGHL91627W",
+  "metadata": {
+    "name": "message_board",
+    "version": "0.1.0",
+    "spec": "0.1.0",
+    "description": "Anchor message board program"
+  },
+  "instructions": [
+    {
+      "name": "delete_message",
+      "docs": [
+        "Deletes the message account and returns its rent lamports to the author.",
+        "Anchor performs the actual account close after this instruction succeeds."
+      ],
+      "discriminator": [
+        198,
+        99,
+        22,
+        204,
+        200,
+        165,
+        54,
+        138
+      ],
+      "accounts": [
+        {
+          "name": "message",
+          "writable": true
+        },
+        {
+          "name": "author",
+          "writable": true,
+          "signer": true,
+          "relations": [
+            "message"
+          ]
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "edit_message",
+      "docs": [
+        "Edits an existing message. Only the original author can edit, and a message can be edited",
+        "no more than five times."
+      ],
+      "discriminator": [
+        227,
+        55,
+        144,
+        146,
+        187,
+        130,
+        254,
+        189
+      ],
+      "accounts": [
+        {
+          "name": "message",
+          "writable": true
+        },
+        {
+          "name": "author",
+          "signer": true,
+          "relations": [
+            "message"
+          ]
+        }
+      ],
+      "args": [
+        {
+          "name": "new_content",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "post_message",
+      "docs": [
+        "Creates a new keypair-based Message account with the connected signer as author,",
+        "stores the content and timestamp, and starts edit_count at zero."
+      ],
+      "discriminator": [
+        214,
+        50,
+        100,
+        209,
+        38,
+        34,
+        7,
+        76
+      ],
+      "accounts": [
+        {
+          "name": "message",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "author",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "content",
+          "type": "string"
+        },
+        {
+          "name": "timestamp",
+          "type": "i64"
+        }
+      ]
+    }
+  ],
+  "accounts": [
+    {
+      "name": "Message",
+      "discriminator": [
+        110,
+        151,
+        23,
+        110,
+        198,
+        6,
+        125,
+        181
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "NotAuthor",
+      "msg": "Only the original author can perform this action."
+    },
+    {
+      "code": 6001,
+      "name": "MaxEditsReached",
+      "msg": "This message has already reached the maximum number of edits."
+    },
+    {
+      "code": 6002,
+      "name": "ContentTooLong",
+      "msg": "The message content is too long."
+    },
+    {
+      "code": 6003,
+      "name": "Overflow",
+      "msg": "Edit count overflowed."
+    }
+  ],
+  "types": [
+    {
+      "name": "Message",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "author",
+            "type": "pubkey"
+          },
+          {
+            "name": "content",
+            "type": "string"
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          },
+          {
+            "name": "edit_count",
+            "type": "u8"
+          }
+        ]
+      }
+    }
+  ]
+}
